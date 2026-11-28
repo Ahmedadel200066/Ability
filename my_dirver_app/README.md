@@ -1,17 +1,26 @@
 # my_driver_app
 
-A new Flutter project.
+تطبيق الفلاتر بتاع Ability (توصيل/رحلات).
 
-## Getting Started
+## الهيكل
 
-This project is a starting point for a Flutter application.
+| الفولدر | المحتوى |
+|---|---|
+| `lib/main.dart` | نقطة دخول التطبيق. |
+| `lib/screens/rider/` | شاشات الراكب: طلب رحلة، البحث عن سواق، السواق في الطريق، نهاية الرحلة، المحفظة، الرئيسية. |
+| `lib/screens/` | الشاشات المشتركة: تسجيل دخول، OTP، إنشاء حساب، بروفايل، إعداد بروفايل. |
+| `lib/features/ride/` | أوفيرلاي طلب الرحلة وشاشة الملاحة. |
+| `lib/model/` | الموديلات: user، trip request، rating. |
+| `lib/services/` + `lib/presentation/services/` | خدمات الـ API والـ auth provider. |
+| `lib/data/repositories/` + `lib/presentation/repositories/` | مستودعات البيانات (auth، rating). |
+| `lib/mock/` | قاعدة بيانات وخدمات وهمية للتجربة من غير سيرفر. |
+| `lib/widgets/` + `lib/presentation/widgets/` | ودجتس مشتركة (رفع مستندات). |
 
-A few resources to get you started if this is your first Flutter project:
+## التشغيل
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+```bash
+flutter pub get
+flutter run
+```
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+الباك إند في `backend/` (FastAPI): `uvicorn main:app --reload`.
